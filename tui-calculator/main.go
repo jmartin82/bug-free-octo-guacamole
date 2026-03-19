@@ -16,7 +16,7 @@ func main() {
 		inputB  = tview.NewInputField().SetLabel("B: ")
 		opDrop  = tview.NewDropDown().SetLabel("Op: ")
 		result  = tview.NewTextView().SetTextAlign(tview.AlignLeft)
-		help    = tview.NewTextView().SetText("Tab: next field | Enter: compute | q/Ctrl+C: quit")
+		help    = tview.NewTextView().SetText("Tab/Shift+Tab: move | Enter (in A/B): compute | q/Ctrl+C: quit")
 		form    = tview.NewForm()
 		ops     = []string{"+", "-", "*", "/"}
 		opIndex = 0
@@ -51,6 +51,18 @@ func main() {
 		result.SetText(fmt.Sprintf("Result: %d", v))
 	}
 
+	// Compute on Enter when the user is done typing A or B.
+	inputA.SetDoneFunc(func(key tcell.Key) {
+		if key == tcell.KeyEnter {
+			compute()
+		}
+	})
+	inputB.SetDoneFunc(func(key tcell.Key) {
+		if key == tcell.KeyEnter {
+			compute()
+		}
+	})
+
 	form.
 		AddFormItem(inputA).
 		AddFormItem(opDrop).
@@ -77,8 +89,8 @@ func main() {
 		case ev.Rune() == 'q' || ev.Rune() == 'Q':
 			app.Stop()
 			return nil
-		case ev.Key() == tcell.KeyEnter:
-			compute()
+		case ev.Key() == tcell.KeyCtrlC:
+			app.Stop()
 			return nil
 		}
 		return ev

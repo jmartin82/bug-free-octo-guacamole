@@ -16,6 +16,6 @@ go run .
 
 ## Keys
 - `Tab` / `Shift+Tab`: move between fields
-- `Enter`: compute
+- `Enter` (in A/B fields): compute
 - `q`: quit
 - `Ctrl+C`: quit
