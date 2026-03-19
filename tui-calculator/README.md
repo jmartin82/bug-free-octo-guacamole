@@ -10,7 +10,7 @@ go run .
 
 ## Usage
 - Enter integer **A**
-- Choose operator **+ - * /**
+- Choose operator **+ - * / ^**
 - Enter integer **B**
 - Press **Enter** (or select **Compute**)
 

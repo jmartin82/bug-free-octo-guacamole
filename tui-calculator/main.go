@@ -18,7 +18,7 @@ func main() {
 		result  = tview.NewTextView().SetTextAlign(tview.AlignLeft)
 		help    = tview.NewTextView().SetText("Tab/Shift+Tab: move | Enter (in A/B): compute | q/Ctrl+C: quit")
 		form    = tview.NewForm()
-		ops     = []string{"+", "-", "*", "/"}
+		ops     = []string{"+", "-", "*", "/", "^"}
 		opIndex = 0
 	)
 
