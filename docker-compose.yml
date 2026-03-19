@@ -1,0 +1,6 @@
+services:
+  echo-hello:
+    build:
+      context: ./echo-hello
+    ports:
+      - "8080:8080"
