@@ -18,7 +18,7 @@ func main() {
 		result  = tview.NewTextView().SetTextAlign(tview.AlignLeft)
 		help    = tview.NewTextView().SetText("Tab/Shift+Tab: move | Enter (in A/B): compute | q/Ctrl+C: quit")
 		form    = tview.NewForm()
-		ops     = []string{"+", "-", "*", "/"}
+		ops     = []string{"+", "-", "*", "/", "sqrt"}
 		opIndex = 0
 	)
 
@@ -36,13 +36,17 @@ func main() {
 			result.SetText(fmt.Sprintf("Error: A must be an integer (got %q)", aStr))
 			return
 		}
-		b, err := strconv.Atoi(bStr)
-		if err != nil {
-			result.SetText(fmt.Sprintf("Error: B must be an integer (got %q)", bStr))
-			return
+		op := ops[opIndex]
+
+		b := 0
+		if op != "sqrt" {
+			b, err = strconv.Atoi(bStr)
+			if err != nil {
+				result.SetText(fmt.Sprintf("Error: B must be an integer (got %q)", bStr))
+				return
+			}
 		}
 
-		op := ops[opIndex]
 		v, err := evalInt(a, op, b)
 		if err != nil {
 			result.SetText("Error: " + err.Error())

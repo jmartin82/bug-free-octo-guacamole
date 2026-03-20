@@ -10,8 +10,8 @@ go run .
 
 ## Usage
 - Enter integer **A**
-- Choose operator **+ - * /**
-- Enter integer **B**
+- Choose operator **+ - * / sqrt**
+- Enter integer **B** (ignored for `sqrt`)
 - Press **Enter** (or select **Compute**)
 
 ## Keys

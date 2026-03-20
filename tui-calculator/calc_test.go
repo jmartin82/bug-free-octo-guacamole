@@ -16,6 +16,10 @@ func TestEvalInt(t *testing.T) {
 		{"mul", 4, "*", 5, 20, false},
 		{"div", 9, "/", 2, 4, false},
 		{"div_by_zero", 9, "/", 0, 0, true},
+		{"sqrt_perfect_square", 9, "sqrt", 0, 3, false},
+		{"sqrt_floor", 8, "sqrt", 0, 2, false},
+		{"sqrt_zero", 0, "sqrt", 0, 0, false},
+		{"sqrt_negative", -1, "sqrt", 0, 0, true},
 		{"bad_op", 1, "%", 2, 0, true},
 	}
 
